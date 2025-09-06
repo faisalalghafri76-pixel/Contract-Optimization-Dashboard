@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Cost Avoidance Breakdown - Contract Optimization Dashboard</title>
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/png" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="shortcut icon" type="image/png" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="apple-touch-icon" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="apple-touch-icon-precomposed" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="imege/OQ_Eng_Logo_Orange_Coated_CMYK18.png" alt="OQ Logo" class="oq-logo">
+                    <div class="logo-text">
+                        <h1>Cost Avoidance Breakdown</h1>
+                        <div class="company-subtitle">Risk Mitigation & Prevention Analysis</div>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="header-metrics">
+                        <div class="metric-item">
+                            <span class="metric-label">Total Cost Avoidance</span>
+                            <span class="metric-value">$7.20M</span>
+                        </div>
+                        <div class="metric-item">
+                            <button class="back-btn" onclick="window.location.href='index.html'">
+                                <i class="fas fa-arrow-left"></i>
+                                Back to Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Summary Cards -->
+            <section class="breakdown-summary">
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Risk Prevention Rate</h3>
+                        <div class="summary-value">92.3%</div>
+                        <div class="summary-desc">Successful risk mitigation</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>High-Risk Contracts</h3>
+                        <div class="summary-value">23</div>
+                        <div class="summary-desc">Successfully renegotiated</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Early Detection</h3>
+                        <div class="summary-value">87%</div>
+                        <div class="summary-desc">Issues caught early</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-trending-up"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Avoidance Growth</h3>
+                        <div class="summary-value">12.8%</div>
+                        <div class="summary-desc">Year-over-year increase</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="breakdown-charts">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Cost Avoidance by Risk Category</h2>
+                    </div>
+                    <canvas id="riskCategoryChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Monthly Avoidance Trend</h2>
+                    </div>
+                    <canvas id="monthlyAvoidanceChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Risk Analysis Tables -->
+            <section class="breakdown-tables">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Risk Categories Analysis</h2>
+                    </div>
+                    <table class="breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>Risk Category</th>
+                                <th>Potential Cost</th>
+                                <th>Avoided Amount</th>
+                                <th>Success Rate</th>
+                                <th>Impact Level</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Price Escalation</strong></td>
+                                <td>$2.8M</td>
+                                <td>$2.6M</td>
+                                <td class="excellent">92.9%</td>
+                                <td class="high">High</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Contract Penalties</strong></td>
+                                <td>$1.9M</td>
+                                <td>$1.7M</td>
+                                <td class="excellent">89.5%</td>
+                                <td class="high">High</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Service Disruption</strong></td>
+                                <td>$1.5M</td>
+                                <td>$1.4M</td>
+                                <td class="excellent">93.3%</td>
+                                <td class="medium">Medium</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Compliance Issues</strong></td>
+                                <td>$1.2M</td>
+                                <td>$1.1M</td>
+                                <td class="good">91.7%</td>
+                                <td class="medium">Medium</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quality Defects</strong></td>
+                                <td>$0.8M</td>
+                                <td>$0.7M</td>
+                                <td class="good">87.5%</td>
+                                <td class="low">Low</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Asset Risk Performance</h2>
+                    </div>
+                    <table class="breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>Asset</th>
+                                <th>Risk Exposure</th>
+                                <th>Avoided Costs</th>
+                                <th>Risk Score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>OQ SAOC</strong></td>
+                                <td>$1.2M</td>
+                                <td>$1.1M</td>
+                                <td class="low">Low Risk</td>
+                                <td class="excellent">Excellent</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OQ RPI</strong></td>
+                                <td>$1.0M</td>
+                                <td>$0.9M</td>
+                                <td class="low">Low Risk</td>
+                                <td class="excellent">Excellent</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OQEP</strong></td>
+                                <td>$0.9M</td>
+                                <td>$0.8M</td>
+                                <td class="medium">Medium Risk</td>
+                                <td class="good">Good</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OQGN</strong></td>
+                                <td>$0.8M</td>
+                                <td>$0.7M</td>
+                                <td class="medium">Medium Risk</td>
+                                <td class="good">Good</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OQBI</strong></td>
+                                <td>$0.7M</td>
+                                <td>$0.6M</td>
+                                <td class="medium">Medium Risk</td>
+                                <td class="average">Average</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setupAvoidanceCharts();
+        });
+
+        function setupAvoidanceCharts() {
+            // Risk Category Chart
+            const riskCtx = document.getElementById('riskCategoryChart').getContext('2d');
+            new Chart(riskCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Price Escalation', 'Contract Penalties', 'Service Disruption', 'Compliance Issues', 'Quality Defects'],
+                    datasets: [{
+                        label: 'Avoided Costs',
+                        data: [2600000, 1700000, 1400000, 1100000, 700000],
+                        backgroundColor: '#1e3a5f',
+                        borderColor: '#1e3a5f',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + (value / 1000000).toFixed(1) + 'M';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Monthly Avoidance Trend
+            const monthlyCtx = document.getElementById('monthlyAvoidanceChart').getContext('2d');
+            new Chart(monthlyCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Monthly Avoidance',
+                        data: [580000, 620000, 590000, 640000, 610000, 670000, 650000, 680000, 660000, 700000, 690000, 720000],
+                        borderColor: '#2c5282',
+                        backgroundColor: 'rgba(44, 82, 130, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + (value / 1000).toFixed(0) + 'K';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

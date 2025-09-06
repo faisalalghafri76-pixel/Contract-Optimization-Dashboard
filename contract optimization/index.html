@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Contract Optimization Dashboard</title>
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/png" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="shortcut icon" type="image/png" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="apple-touch-icon" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="apple-touch-icon-precomposed" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="imege/OQ_Eng_Logo_Orange_Coated_CMYK18.png" alt="OQ Logo" class="oq-logo">
+                    <div class="logo-text">
+                        <h1>Contract Optimization Dashboard</h1>
+                        <div class="company-subtitle">Strategic Procurement Intelligence</div>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <div class="header-stats" id="headerStats">
+                    <div class="header-metrics">
+                        <div class="metric-item">
+                            <span class="metric-label">Forecast Period</span>
+                            <span class="metric-value">2025 - 2030</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Last Updated</span>
+                            <span class="metric-value" id="lastUpdated">Today</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="main-content">
+            <!-- KPI Cards -->
+            <section class="kpi-section">
+                <div class="kpi-card savings" onclick="navigateToBreakdown('cost-savings')">
+                    <div class="kpi-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3>Total Cost Savings</h3>
+                        <div class="kpi-value" id="totalSavings">$0</div>
+                        <div class="kpi-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+15.2% vs target</span>
+                        </div>
+                        <div class="click-hint">Click for detailed breakdown</div>
+                    </div>
+                </div>
+
+                <div class="kpi-card avoidance" onclick="navigateToBreakdown('cost-avoidance')">
+                    <div class="kpi-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3>Cost Avoidance</h3>
+                        <div class="kpi-value" id="totalAvoidance">$0</div>
+                        <div class="kpi-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+8.7% vs target</span>
+                        </div>
+                        <div class="click-hint">Click for detailed breakdown</div>
+                    </div>
+                </div>
+
+                <div class="kpi-card realized" onclick="navigateToBreakdown('realized-savings')">
+                    <div class="kpi-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3>Realized Savings</h3>
+                        <div class="kpi-value" id="totalRealized">$0</div>
+                        <div class="kpi-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+12.4% vs target</span>
+                        </div>
+                        <div class="click-hint">Click for detailed breakdown</div>
+                    </div>
+                </div>
+
+                <div class="kpi-card efficiency" onclick="navigateToBreakdown('optimization-rate')">
+                    <div class="kpi-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3>Optimization Rate</h3>
+                        <div class="kpi-value" id="optimizationRate">0%</div>
+                        <div class="kpi-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+3.2% improvement</span>
+                        </div>
+                        <div class="click-hint">Click for detailed breakdown</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Cost Savings Trends (2025-2030)</h2>
+                        <div class="chart-controls">
+                            <button class="chart-btn active" onclick="showAllData()">All</button>
+                            <button class="chart-btn" onclick="showSavingsOnly()">Savings</button>
+                            <button class="chart-btn" onclick="showAvoidanceOnly()">Avoidance</button>
+                        </div>
+                    </div>
+                    <canvas id="savingsChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Performance Distribution</h2>
+                        <div class="chart-subtitle">Total values across all quarters</div>
+                    </div>
+                    <canvas id="quarterlyChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Savings by Year</h2>
+                        <div class="chart-subtitle">Annual breakdown distribution</div>
+                    </div>
+                    <canvas id="yearlyBreakdown"></canvas>
+                </div>
+            </section>
+
+            <!-- Assets Chart Section -->
+            <section class="assets-chart-section">
+                <div class="chart-container full-width">
+                    <div class="chart-header">
+                        <h2>Savings by OQ Assets & Contract Categories</h2>
+                        <div class="chart-subtitle">Breakdown of cost savings across all OQ entities and contract types</div>
+                    </div>
+                    <canvas id="assetsChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Contract Categories</h3>
+                        <div class="stat-items">
+                            <div class="stat-item">
+                                <span class="stat-label">IT Services</span>
+                                <span class="stat-value">$4.4M</span>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Operations</span>
+                                <span class="stat-value">$4.0M</span>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Facilities</span>
+                                <span class="stat-value">$3.3M</span>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: 70%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Professional Services</span>
+                                <span class="stat-value">$2.2M</span>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: 50%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Maintenance</span>
+                                <span class="stat-value">$1.9M</span>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: 40%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Marketing</span>
+                                <span class="stat-value">$1.5M</span>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: 30%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Top Performing Assets</h3>
+                        <div class="stat-items">
+                            <div class="stat-item">
+                                <span class="stat-label">OQ SAOC</span>
+                                <span class="stat-value">$3.3M</span>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">OQ RPI</span>
+                                <span class="stat-value">$2.9M</span>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: 88%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">OQEP</span>
+                                <span class="stat-value">$2.6M</span>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: 78%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">OQGN</span>
+                                <span class="stat-value">$2.2M</span>
+                                <div class="stat-bar">
+                                    <div class="stat-progress" style="width: 67%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Key Metrics</h3>
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <div class="metric-value">127</div>
+                                <div class="metric-label">Contracts Optimized</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">89%</div>
+                                <div class="metric-label">Success Rate</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">4.2</div>
+                                <div class="metric-label">Avg. Savings Ratio</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">$347K</div>
+                                <div class="metric-label">Avg. Savings/Contract</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Table -->
+            <section class="table-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Annual Breakdown</h2>
+                        <div class="table-controls">
+                            <input type="text" placeholder="Search..." class="search-input">
+                            <button class="export-btn">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Cost Savings</th>
+                                <th>Cost Avoidance</th>
+                                <th>Realized Savings</th>
+                                <th>Total Value</th>
+                                <th>Growth Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Top Saving Contracts Table -->
+            <section class="contracts-section">
+                <div class="contracts-container">
+                    <div class="contracts-header">
+                        <h2>Top Saving Contracts</h2>
+                        <div class="contracts-subtitle">Detailed view of highest performing contract optimizations</div>
+                    </div>
+                    
+                    <!-- Filters and Search -->
+                    <div class="contracts-filters">
+                        <div class="filter-row">
+                            <div class="search-container">
+                                <input type="text" id="contractSearch" placeholder="Search contracts, vendors, or IDs..." 
+                                       class="contracts-search" oninput="filterContracts()">
+                                <i class="fas fa-search search-icon"></i>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <select id="assetFilter" class="filter-select" onchange="filterContracts()">
+                                    <option value="">All Assets</option>
+                                    <option value="OQ SAOC">OQ SAOC</option>
+                                    <option value="OQ RPI">OQ RPI</option>
+                                    <option value="OQEP">OQEP</option>
+                                    <option value="OQGN">OQGN</option>
+                                    <option value="OQBI">OQBI</option>
+                                    <option value="OTTCO">OTTCO</option>
+                                    <option value="Marafiq">Marafiq</option>
+                                    <option value="OQAE">OQAE</option>
+                                </select>
+                                
+                                <select id="categoryFilter" class="filter-select" onchange="filterContracts()">
+                                    <option value="">All Categories</option>
+                                    <option value="IT Services">IT Services</option>
+                                    <option value="Facilities">Facilities</option>
+                                    <option value="Professional Services">Professional Services</option>
+                                    <option value="Marketing">Marketing</option>
+                                    <option value="Operations">Operations</option>
+                                    <option value="Maintenance">Maintenance</option>
+                                </select>
+                                
+                                <select id="statusFilter" class="filter-select" onchange="filterContracts()">
+                                    <option value="">All Status</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Under Review">Under Review</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                                
+                                <select id="riskFilter" class="filter-select" onchange="filterContracts()">
+                                    <option value="">All Risk Levels</option>
+                                    <option value="Low">Low Risk</option>
+                                    <option value="Medium">Medium Risk</option>
+                                    <option value="High">High Risk</option>
+                                </select>
+                                
+                                <select id="contractTypeFilter" class="filter-select" onchange="filterContracts()">
+                                    <option value="">All Contract Types</option>
+                                    <option value="Renewable">Renewable</option>
+                                    <option value="Once off">Once off</option>
+                                </select>
+                            </div>
+                            
+                            <div class="action-buttons">
+                                <button class="clear-btn" onclick="clearFilters()">
+                                    <i class="fas fa-times"></i>
+                                    Clear Filters
+                                </button>
+                                <button class="export-btn" onclick="exportContracts()">
+                                    <i class="fas fa-download"></i>
+                                    Export CSV
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="results-info">
+                            <span id="contractsCount">Showing 0 of 0 contracts</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Contracts Table -->
+                    <div class="contracts-table-wrapper">
+                        <table class="contracts-table">
+                            <thead>
+                                <tr>
+                                    <th onclick="sortTable('id')" class="sortable">Contract ID</th>
+                                    <th onclick="sortTable('contractType')" class="sortable">Contract Type</th>
+                                    <th onclick="sortTable('name')" class="sortable">Contract Name</th>
+                                    <th onclick="sortTable('asset')" class="sortable">Asset</th>
+                                    <th onclick="sortTable('category')" class="sortable">Category</th>
+                                    <th onclick="sortTable('vendor')" class="sortable">Vendor</th>
+                                    <th onclick="sortTable('originalValue')" class="sortable">Original Value</th>
+                                    <th onclick="sortTable('commitmentValue')" class="sortable">Commitment Value</th>
+                                    <th onclick="sortTable('releasedAmount')" class="sortable">Released Amount</th>
+                                    <th onclick="sortTable('optimizedValue')" class="sortable">Optimized Value</th>
+                                    <th onclick="sortTable('savings')" class="sortable">Savings</th>
+                                    <th onclick="sortTable('status')" class="sortable">Status</th>
+                                    <th onclick="sortTable('riskLevel')" class="sortable">Risk Level</th>
+                                    <th onclick="sortTable('startDate')" class="sortable">Start Date</th>
+                                    <th onclick="sortTable('endDate')" class="sortable">End Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contractsTableBody">
+                                <!-- Table rows will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Over Consume Contracts Section -->
+            <section class="overconsume-contracts-section">
+                <div class="contracts-container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-line"></i> Over Consume Contracts</h2>
+                        <p>Contracts that have exceeded their allocated consumption units</p>
+                    </div>
+                    
+                    <!-- Over Consume Summary Cards -->
+                    <div class="overconsume-summary">
+                        <div class="summary-card-mini">
+                            <div class="summary-icon-mini">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="summary-content-mini">
+                                <h4>Total Over Consume Units</h4>
+                                <div class="summary-value-mini" id="totalOverConsume">0</div>
+                            </div>
+                        </div>
+                        <div class="summary-card-mini">
+                            <div class="summary-icon-mini">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div class="summary-content-mini">
+                                <h4>Average Over Consume %</h4>
+                                <div class="summary-value-mini" id="avgOverConsumePercent">0%</div>
+                            </div>
+                        </div>
+                        <div class="summary-card-mini">
+                            <div class="summary-icon-mini">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <div class="summary-content-mini">
+                                <h4>Affected Contracts</h4>
+                                <div class="summary-value-mini" id="overConsumeContractsCount">0</div>
+                            </div>
+                        </div>
+                        <div class="summary-card-mini">
+                            <div class="summary-icon-mini">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="summary-content-mini">
+                                <h4>Financial Impact</h4>
+                                <div class="summary-value-mini" id="totalOverConsumeValue">$0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Over Consume Contracts Filters -->
+                    <div class="contracts-filters">
+                        <div class="filter-row">
+                            <div class="contracts-search">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="overConsumeContractSearch" placeholder="Search over consume contracts..." onkeyup="filterOverConsumeContracts()">
+                            </div>
+                            
+                            <div class="filter-group">
+                                <select id="overConsumeAssetFilter" class="filter-select" onchange="filterOverConsumeContracts()">
+                                    <option value="">All Assets</option>
+                                    <option value="OQ SAOC">OQ SAOC</option>
+                                    <option value="OQ RPI">OQ RPI</option>
+                                    <option value="OQEP">OQEP</option>
+                                    <option value="OQGN">OQGN</option>
+                                    <option value="OQBI">OQBI</option>
+                                    <option value="OTTCO">OTTCO</option>
+                                    <option value="Marafiq">Marafiq</option>
+                                    <option value="OQAE">OQAE</option>
+                                </select>
+                                
+                                <select id="overConsumeCategoryFilter" class="filter-select" onchange="filterOverConsumeContracts()">
+                                    <option value="">All Categories</option>
+                                    <option value="IT Services">IT Services</option>
+                                    <option value="Operations">Operations</option>
+                                    <option value="Professional Services">Professional Services</option>
+                                    <option value="Facilities">Facilities</option>
+                                    <option value="Marketing">Marketing</option>
+                                    <option value="Maintenance">Maintenance</option>
+                                </select>
+                                
+                                <select id="overConsumeStatusFilter" class="filter-select" onchange="filterOverConsumeContracts()">
+                                    <option value="">All Status</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Under Review">Under Review</option>
+                                </select>
+                                
+                                <select id="overConsumeRiskFilter" class="filter-select" onchange="filterOverConsumeContracts()">
+                                    <option value="">All Risk Levels</option>
+                                    <option value="Low">Low Risk</option>
+                                    <option value="Medium">Medium Risk</option>
+                                    <option value="High">High Risk</option>
+                                </select>
+                                
+                                <select id="overConsumeContractTypeFilter" class="filter-select" onchange="filterOverConsumeContracts()">
+                                    <option value="">All Contract Types</option>
+                                    <option value="Renewable">Renewable</option>
+                                    <option value="Once off">Once off</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="clear-btn" onclick="clearOverConsumeFilters()">
+                                <i class="fas fa-times"></i>
+                                Clear Filters
+                            </button>
+                            <button class="export-btn" onclick="exportOverConsumeContracts()">
+                                <i class="fas fa-download"></i>
+                                Export CSV
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Overspent Contracts Count -->
+                    <div class="contracts-count">
+                        <span id="overConsumeContractsTableCount">0 contracts found</span>
+                    </div>
+                    
+                    <!-- Over Consume Contracts Table -->
+                    <div class="contracts-table-wrapper">
+                        <table class="contracts-table">
+                            <thead>
+                                <tr>
+                                    <th onclick="sortOverConsumeTable('id')" class="sortable">Contract ID</th>
+                                    <th onclick="sortOverConsumeTable('contractType')" class="sortable">Contract Type</th>
+                                    <th onclick="sortOverConsumeTable('name')" class="sortable">Contract Name</th>
+                                    <th onclick="sortOverConsumeTable('asset')" class="sortable">Asset</th>
+                                    <th onclick="sortOverConsumeTable('category')" class="sortable">Category</th>
+                                    <th onclick="sortOverConsumeTable('vendor')" class="sortable">Vendor</th>
+                                    <th onclick="sortOverConsumeTable('allocatedUnits')" class="sortable">Allocated Units</th>
+                                    <th onclick="sortOverConsumeTable('consumedUnits')" class="sortable">Consumed Units</th>
+                                    <th onclick="sortOverConsumeTable('overConsume')" class="sortable">Over Consume</th>
+                                    <th onclick="sortOverConsumeTable('overConsumePercent')" class="sortable">Over Consume %</th>
+                                    <th onclick="sortOverConsumeTable('financialImpact')" class="sortable">Financial Impact</th>
+                                    <th onclick="sortOverConsumeTable('status')" class="sortable">Status</th>
+                                    <th onclick="sortOverConsumeTable('riskLevel')" class="sortable">Risk Level</th>
+                                    <th onclick="sortOverConsumeTable('reason')" class="sortable">Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody id="overConsumeContractsTableBody">
+                                <!-- Table rows will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contract Performance Analysis Chart -->
+            <section class="performance-analysis-section">
+                <div class="chart-container-full">
+                    <div class="chart-header-analysis">
+                        <h2><i class="fas fa-chart-scatter"></i> Contract Performance Analysis</h2>
+                        <p>Contract positioning based on time completion vs value optimization</p>
+                    </div>
+                    
+                    <div class="chart-controls">
+                        <div class="control-group">
+                            <label for="chartAssetFilter">Filter by Asset:</label>
+                            <select id="chartAssetFilter" onchange="updatePerformanceChart()">
+                                <option value="">All Assets</option>
+                                <option value="OQ SAOC">OQ SAOC</option>
+                                <option value="OQ RPI">OQ RPI</option>
+                                <option value="OQEP">OQEP</option>
+                                <option value="OQGN">OQGN</option>
+                                <option value="OQBI">OQBI</option>
+                                <option value="OTTCO">OTTCO</option>
+                                <option value="Marafiq">Marafiq</option>
+                                <option value="OQAE">OQAE</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="chartCategoryFilter">Filter by Category:</label>
+                            <select id="chartCategoryFilter" onchange="updatePerformanceChart()">
+                                <option value="">All Categories</option>
+                                <option value="IT Services">IT Services</option>
+                                <option value="Operations">Operations</option>
+                                <option value="Professional Services">Professional Services</option>
+                                <option value="Facilities">Facilities</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Maintenance">Maintenance</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-wrapper-analysis">
+                        <canvas id="performanceAnalysisChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-legend-analysis">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #006400;"></div>
+                            <span>High Value, On Time (Excellent)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #4169E1;"></div>
+                            <span>Low Value, On Time (Average)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #FF4500;"></div>
+                            <span>High Value, Delayed >80% (Critical)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #DC143C;"></div>
+                            <span>Low Value, Delayed >80% (Urgent)</span>
+                        </div>
+                        <div class="legend-note">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Dot size represents contract value (larger = higher value)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <script>
+        // Mobile Menu Toggle Function
+        function toggleMobileMenu() {
+            const headerStats = document.getElementById('headerStats');
+            const menuToggle = document.querySelector('.mobile-menu-toggle i');
+            
+            if (headerStats.classList.contains('mobile-show')) {
+                headerStats.classList.remove('mobile-show');
+                menuToggle.classList.remove('fa-times');
+                menuToggle.classList.add('fa-bars');
+            } else {
+                headerStats.classList.add('mobile-show');
+                menuToggle.classList.remove('fa-bars');
+                menuToggle.classList.add('fa-times');
+            }
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const headerStats = document.getElementById('headerStats');
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            
+            if (!headerStats.contains(event.target) && !menuToggle.contains(event.target)) {
+                if (headerStats.classList.contains('mobile-show')) {
+                    toggleMobileMenu();
+                }
+            }
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            const headerStats = document.getElementById('headerStats');
+            if (window.innerWidth > 768) {
+                headerStats.classList.remove('mobile-show');
+                const menuToggle = document.querySelector('.mobile-menu-toggle i');
+                menuToggle.classList.remove('fa-times');
+                menuToggle.classList.add('fa-bars');
+            }
+        });
+    </script>
+</body>
+</html>
+ 

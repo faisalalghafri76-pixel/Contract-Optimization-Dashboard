@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Cost Savings Breakdown - Contract Optimization Dashboard</title>
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/png" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="shortcut icon" type="image/png" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="apple-touch-icon" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="apple-touch-icon-precomposed" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="imege/OQ_Eng_Logo_Orange_Coated_CMYK18.png" alt="OQ Logo" class="oq-logo">
+                    <div class="logo-text">
+                        <h1>Cost Savings Breakdown</h1>
+                        <div class="company-subtitle">Detailed Analysis & Insights</div>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="header-metrics">
+                        <div class="metric-item">
+                            <span class="metric-label">Total Cost Savings</span>
+                            <span class="metric-value">$11.88M</span>
+                        </div>
+                        <div class="metric-item">
+                            <button class="back-btn" onclick="window.location.href='index.html'">
+                                <i class="fas fa-arrow-left"></i>
+                                Back to Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Summary Cards -->
+            <section class="breakdown-summary">
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Annual Growth Rate</h3>
+                        <div class="summary-value">18.5%</div>
+                        <div class="summary-desc">Average yearly increase</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Top Performing Asset</h3>
+                        <div class="summary-value">OQ SAOC</div>
+                        <div class="summary-desc">$3.3M total savings</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Best Category</h3>
+                        <div class="summary-value">IT Services</div>
+                        <div class="summary-desc">$4.4M across all assets</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-target"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Target Achievement</h3>
+                        <div class="summary-value">115.2%</div>
+                        <div class="summary-desc">Exceeded by 15.2%</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="breakdown-charts">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Cost Savings Trend (2025-2030)</h2>
+                    </div>
+                    <canvas id="savingsTrendChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Savings by Asset</h2>
+                    </div>
+                    <canvas id="assetSavingsChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Detailed Tables -->
+            <section class="breakdown-tables">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Yearly Breakdown</h2>
+                    </div>
+                    <table class="breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Planned Savings</th>
+                                <th>Actual Savings</th>
+                                <th>Variance</th>
+                                <th>Growth Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>2025</strong></td>
+                                <td>$1.04M</td>
+                                <td>$1.20M</td>
+                                <td class="positive">+$0.16M</td>
+                                <td class="positive">+15.4%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2026</strong></td>
+                                <td>$1.26M</td>
+                                <td>$1.45M</td>
+                                <td class="positive">+$0.19M</td>
+                                <td class="positive">+20.8%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2027</strong></td>
+                                <td>$1.46M</td>
+                                <td>$1.68M</td>
+                                <td class="positive">+$0.22M</td>
+                                <td class="positive">+15.9%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2028</strong></td>
+                                <td>$1.67M</td>
+                                <td>$1.92M</td>
+                                <td class="positive">+$0.25M</td>
+                                <td class="positive">+14.3%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2029</strong></td>
+                                <td>$1.90M</td>
+                                <td>$2.18M</td>
+                                <td class="positive">+$0.28M</td>
+                                <td class="positive">+13.5%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2030</strong></td>
+                                <td>$2.13M</td>
+                                <td>$2.45M</td>
+                                <td class="positive">+$0.32M</td>
+                                <td class="positive">+12.4%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Asset Performance</h2>
+                    </div>
+                    <table class="breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>Asset</th>
+                                <th>Total Savings</th>
+                                <th>Best Category</th>
+                                <th>Performance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>OQ SAOC</strong></td>
+                                <td>$3.30M</td>
+                                <td>IT Services</td>
+                                <td class="excellent">Excellent</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OQ RPI</strong></td>
+                                <td>$2.86M</td>
+                                <td>Operations</td>
+                                <td class="excellent">Excellent</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OQEP</strong></td>
+                                <td>$2.58M</td>
+                                <td>Operations</td>
+                                <td class="good">Good</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OQGN</strong></td>
+                                <td>$2.20M</td>
+                                <td>Operations</td>
+                                <td class="good">Good</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OQBI</strong></td>
+                                <td>$1.88M</td>
+                                <td>Operations</td>
+                                <td class="average">Average</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OTTCO</strong></td>
+                                <td>$1.64M</td>
+                                <td>Operations</td>
+                                <td class="average">Average</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Marafiq</strong></td>
+                                <td>$1.46M</td>
+                                <td>Operations</td>
+                                <td class="average">Average</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OQAE</strong></td>
+                                <td>$1.24M</td>
+                                <td>Operations</td>
+                                <td class="average">Average</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Target Achievement Breakdown -->
+            <section class="target-achievement-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-bullseye"></i> Target Achievement Analysis</h2>
+                    <p>Comprehensive analysis of target performance across all dimensions</p>
+                </div>
+
+                <!-- Target Summary Cards -->
+                <div class="target-summary-cards">
+                    <div class="target-card overall">
+                        <div class="target-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="target-content">
+                            <h3>Overall Achievement</h3>
+                            <div class="target-value">115.2%</div>
+                            <div class="target-status exceeded">Target Exceeded</div>
+                            <div class="target-details">+$1.58M above target</div>
+                        </div>
+                    </div>
+                    
+                    <div class="target-card quarterly">
+                        <div class="target-icon">
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <div class="target-content">
+                            <h3>Quarterly Consistency</h3>
+                            <div class="target-value">83%</div>
+                            <div class="target-status good">Good</div>
+                            <div class="target-details">5/6 quarters exceeded</div>
+                        </div>
+                    </div>
+                    
+                    <div class="target-card trend">
+                        <div class="target-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="target-content">
+                            <h3>Improvement Trend</h3>
+                            <div class="target-value">+12.8%</div>
+                            <div class="target-status excellent">Excellent</div>
+                            <div class="target-details">Year-over-year growth</div>
+                        </div>
+                    </div>
+                    
+                    <div class="target-card forecast">
+                        <div class="target-icon">
+                            <i class="fas fa-crystal-ball"></i>
+                        </div>
+                        <div class="target-content">
+                            <h3>2025 Forecast</h3>
+                            <div class="target-value">122%</div>
+                            <div class="target-status excellent">Excellent</div>
+                            <div class="target-details">Projected achievement</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Target Achievement Charts -->
+                <div class="target-charts-grid">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Target vs Actual Performance</h3>
+                            <p>Monthly comparison of target and actual savings</p>
+                        </div>
+                        <canvas id="targetVsActualChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Achievement by Asset</h3>
+                            <p>Target achievement percentage per asset</p>
+                        </div>
+                        <canvas id="assetAchievementChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Detailed Target Analysis -->
+                <div class="target-analysis-tables">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3>Monthly Target Achievement</h3>
+                            <div class="table-controls">
+                                <button class="btn-secondary" onclick="exportTargetData()">
+                                    <i class="fas fa-download"></i> Export Data
+                                </button>
+                            </div>
+                        </div>
+                        <table class="breakdown-table target-table">
+                            <thead>
+                                <tr>
+                                    <th>Period</th>
+                                    <th>Target ($M)</th>
+                                    <th>Actual ($M)</th>
+                                    <th>Achievement %</th>
+                                    <th>Variance ($M)</th>
+                                    <th>Status</th>
+                                    <th>Risk Level</th>
+                                </tr>
+                            </thead>
+                            <tbody id="targetTableBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3>Asset Target Performance</h3>
+                        </div>
+                        <table class="breakdown-table asset-target-table">
+                            <thead>
+                                <tr>
+                                    <th>Asset</th>
+                                    <th>Annual Target ($M)</th>
+                                    <th>Current Achievement ($M)</th>
+                                    <th>Achievement %</th>
+                                    <th>Remaining Target ($M)</th>
+                                    <th>Projected Finish</th>
+                                    <th>Performance Grade</th>
+                                </tr>
+                            </thead>
+                            <tbody id="assetTargetTableBody">
+                                <!-- Data will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Target Insights -->
+                <div class="target-insights">
+                    <div class="insights-header">
+                        <h3><i class="fas fa-lightbulb"></i> Key Insights & Recommendations</h3>
+                    </div>
+                    <div class="insights-grid">
+                        <div class="insight-card positive">
+                            <div class="insight-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="insight-content">
+                                <h4>Strengths</h4>
+                                <ul>
+                                    <li>Consistently exceeding targets for 18 months</li>
+                                    <li>OQ SAOC and OQ RPI leading performance</li>
+                                    <li>Strong momentum in IT Services category</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="insight-card warning">
+                            <div class="insight-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="insight-content">
+                                <h4>Areas for Improvement</h4>
+                                <ul>
+                                    <li>OQAE and Marafiq below 100% achievement</li>
+                                    <li>Q3 2024 showed slight decline</li>
+                                    <li>Maintenance category needs attention</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="insight-card recommendations">
+                            <div class="insight-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="insight-content">
+                                <h4>Recommendations</h4>
+                                <ul>
+                                    <li>Increase targets by 10% for 2025</li>
+                                    <li>Focus on underperforming assets</li>
+                                    <li>Expand successful IT Services model</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Initialize charts for breakdown page
+        document.addEventListener('DOMContentLoaded', function() {
+            setupBreakdownCharts();
+            setupTargetAchievementCharts();
+            populateTargetTables();
+        });
+
+        function setupBreakdownCharts() {
+            // Savings Trend Chart
+            const trendCtx = document.getElementById('savingsTrendChart').getContext('2d');
+            new Chart(trendCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2025', '2026', '2027', '2028', '2029', '2030'],
+                    datasets: [{
+                        label: 'Actual Savings',
+                        data: [1200000, 1450000, 1680000, 1920000, 2180000, 2450000],
+                        borderColor: '#1e3a5f',
+                        backgroundColor: 'rgba(30, 58, 95, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }, {
+                        label: 'Planned Savings',
+                        data: [1040000, 1260000, 1460000, 1670000, 1900000, 2130000],
+                        borderColor: '#718096',
+                        backgroundColor: 'rgba(113, 128, 150, 0.1)',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + (value / 1000000).toFixed(1) + 'M';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Asset Savings Chart
+            const assetCtx = document.getElementById('assetSavingsChart').getContext('2d');
+            new Chart(assetCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['OQ SAOC', 'OQ RPI', 'OQEP', 'OQGN', 'OQBI', 'OTTCO', 'Marafiq', 'OQAE'],
+                    datasets: [{
+                        data: [3300000, 2860000, 2580000, 2200000, 1880000, 1640000, 1460000, 1240000],
+                        backgroundColor: [
+                            '#1e3a5f', '#2c5282', '#4a5568', '#718096', 
+                            '#a0aec0', '#cbd5e0', '#e2e8f0', '#f7fafc'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = context.parsed;
+                                    return context.label + ': $' + (value / 1000000).toFixed(2) + 'M';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Target Achievement Charts and Data
+        function setupTargetAchievementCharts() {
+            // Target vs Actual Chart
+            const targetVsActualCtx = document.getElementById('targetVsActualChart').getContext('2d');
+            new Chart(targetVsActualCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Target',
+                        data: [85, 92, 98, 105, 112, 118, 125, 132, 138, 145, 152, 158],
+                        borderColor: '#718096',
+                        backgroundColor: 'rgba(113, 128, 150, 0.1)',
+                        borderWidth: 3,
+                        borderDash: [8, 4],
+                        fill: false,
+                        tension: 0.4
+                    }, {
+                        label: 'Actual Achievement',
+                        data: [95, 105, 115, 122, 128, 135, 142, 148, 155, 165, 172, 182],
+                        borderColor: '#1e3a5f',
+                        backgroundColor: 'rgba(30, 58, 95, 0.1)',
+                        borderWidth: 4,
+                        fill: true,
+                        tension: 0.4
+                    }, {
+                        label: 'Achievement %',
+                        data: [111.8, 114.1, 117.3, 116.2, 114.3, 114.4, 113.6, 112.1, 112.3, 113.8, 113.2, 115.2],
+                        borderColor: '#006400',
+                        backgroundColor: 'rgba(0, 100, 0, 0.1)',
+                        borderWidth: 3,
+                        yAxisID: 'y1',
+                        fill: false,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: true,
+                            title: {
+                                display: true,
+                                text: 'Month',
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Savings ($K)',
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: 'Achievement %',
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                drawOnChartArea: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Asset Achievement Chart
+            const assetAchievementCtx = document.getElementById('assetAchievementChart').getContext('2d');
+            new Chart(assetAchievementCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['OQ SAOC', 'OQ RPI', 'OQEP', 'OQGN', 'OQBI', 'OTTCO', 'Marafiq', 'OQAE'],
+                    datasets: [{
+                        label: 'Achievement %',
+                        data: [125.2, 118.7, 112.4, 108.9, 105.3, 102.1, 98.7, 94.2],
+                        backgroundColor: [
+                            '#006400', '#1e3a5f', '#4169E1', '#32CD32', 
+                            '#FFD700', '#FF8C00', '#FF6347', '#DC143C'
+                        ],
+                        borderColor: '#ffffff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.parsed.y.toFixed(1) + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Achievement Percentage (%)',
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Assets',
+                                font: {
+                                    size: 14,
+                                    weight: 'bold'
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Populate Target Tables
+        function populateTargetTables() {
+            // Monthly Target Data
+            const monthlyTargetData = [
+                { period: 'Jan 2024', target: 85, actual: 95, achievement: 111.8, variance: 10, status: 'Exceeded', risk: 'Low' },
+                { period: 'Feb 2024', target: 92, actual: 105, achievement: 114.1, variance: 13, status: 'Exceeded', risk: 'Low' },
+                { period: 'Mar 2024', target: 98, actual: 115, achievement: 117.3, variance: 17, status: 'Exceeded', risk: 'Low' },
+                { period: 'Apr 2024', target: 105, actual: 122, achievement: 116.2, variance: 17, status: 'Exceeded', risk: 'Low' },
+                { period: 'May 2024', target: 112, actual: 128, achievement: 114.3, variance: 16, status: 'Exceeded', risk: 'Low' },
+                { period: 'Jun 2024', target: 118, actual: 135, achievement: 114.4, variance: 17, status: 'Exceeded', risk: 'Low' },
+                { period: 'Jul 2024', target: 125, actual: 142, achievement: 113.6, variance: 17, status: 'Exceeded', risk: 'Low' },
+                { period: 'Aug 2024', target: 132, actual: 148, achievement: 112.1, variance: 16, status: 'Exceeded', risk: 'Low' },
+                { period: 'Sep 2024', target: 138, actual: 155, achievement: 112.3, variance: 17, status: 'Exceeded', risk: 'Low' },
+                { period: 'Oct 2024', target: 145, actual: 165, achievement: 113.8, variance: 20, status: 'Exceeded', risk: 'Low' },
+                { period: 'Nov 2024', target: 152, actual: 172, achievement: 113.2, variance: 20, status: 'Exceeded', risk: 'Low' },
+                { period: 'Dec 2024', target: 158, actual: 182, achievement: 115.2, variance: 24, status: 'Exceeded', risk: 'Low' }
+            ];
+
+            // Asset Target Data
+            const assetTargetData = [
+                { asset: 'OQ SAOC', target: 2.64, current: 3.30, achievement: 125.2, remaining: -0.66, projected: 'Q4 2024', grade: 'A+' },
+                { asset: 'OQ RPI', target: 2.41, current: 2.86, achievement: 118.7, remaining: -0.45, projected: 'Q4 2024', grade: 'A' },
+                { asset: 'OQEP', target: 2.30, current: 2.58, achievement: 112.4, remaining: -0.28, projected: 'Q4 2024', grade: 'A-' },
+                { asset: 'OQGN', target: 2.02, current: 2.20, achievement: 108.9, remaining: -0.18, projected: 'Q4 2024', grade: 'B+' },
+                { asset: 'OQBI', target: 1.78, current: 1.88, achievement: 105.3, remaining: -0.10, projected: 'Q4 2024', grade: 'B' },
+                { asset: 'OTTCO', target: 1.61, current: 1.64, achievement: 102.1, remaining: -0.03, projected: 'Q4 2024', grade: 'B-' },
+                { asset: 'Marafiq', target: 1.48, current: 1.46, achievement: 98.7, remaining: 0.02, projected: 'Q1 2025', grade: 'C+' },
+                { asset: 'OQAE', target: 1.32, current: 1.24, achievement: 94.2, remaining: 0.08, projected: 'Q1 2025', grade: 'C' }
+            ];
+
+            // Populate Monthly Target Table
+            const targetTableBody = document.getElementById('targetTableBody');
+            targetTableBody.innerHTML = '';
+            monthlyTargetData.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${row.period}</strong></td>
+                    <td>$${row.target}K</td>
+                    <td>$${row.actual}K</td>
+                    <td class="${row.achievement >= 100 ? 'positive' : 'negative'}">${row.achievement.toFixed(1)}%</td>
+                    <td class="${row.variance >= 0 ? 'positive' : 'negative'}">${row.variance >= 0 ? '+' : ''}$${row.variance}K</td>
+                    <td><span class="status-badge ${row.status.toLowerCase()}">${row.status}</span></td>
+                    <td><span class="risk-badge ${row.risk.toLowerCase()}">${row.risk}</span></td>
+                `;
+                targetTableBody.appendChild(tr);
+            });
+
+            // Populate Asset Target Table
+            const assetTargetTableBody = document.getElementById('assetTargetTableBody');
+            assetTargetTableBody.innerHTML = '';
+            assetTargetData.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${row.asset}</strong></td>
+                    <td>$${row.target.toFixed(2)}M</td>
+                    <td>$${row.current.toFixed(2)}M</td>
+                    <td class="${row.achievement >= 100 ? 'positive' : 'negative'}">${row.achievement.toFixed(1)}%</td>
+                    <td class="${row.remaining <= 0 ? 'positive' : 'negative'}">${row.remaining <= 0 ? '+' : ''}$${Math.abs(row.remaining).toFixed(2)}M</td>
+                    <td>${row.projected}</td>
+                    <td><span class="grade-badge grade-${row.grade.toLowerCase().replace('+', 'plus').replace('-', 'minus')}">${row.grade}</span></td>
+                `;
+                assetTargetTableBody.appendChild(tr);
+            });
+        }
+
+        // Export Target Data
+        function exportTargetData() {
+            // This would normally connect to a backend API
+            alert('Target achievement data export functionality would be implemented here.');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Optimization Rate Breakdown - Contract Optimization Dashboard</title>
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/png" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="shortcut icon" type="image/png" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="apple-touch-icon" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="apple-touch-icon-precomposed" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="imege/OQ_Eng_Logo_Orange_Coated_CMYK18.png" alt="OQ Logo" class="oq-logo">
+                    <div class="logo-text">
+                        <h1>Optimization Rate Breakdown</h1>
+                        <div class="company-subtitle">Efficiency Metrics & Performance Analysis</div>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="header-metrics">
+                        <div class="metric-item">
+                            <span class="metric-label">Current Optimization Rate</span>
+                            <span class="metric-value">65.8%</span>
+                        </div>
+                        <div class="metric-item">
+                            <button class="back-btn" onclick="window.location.href='index.html'">
+                                <i class="fas fa-arrow-left"></i>
+                                Back to Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Summary Cards -->
+            <section class="breakdown-summary">
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Target Rate</h3>
+                        <div class="summary-value">75%</div>
+                        <div class="summary-desc">By end of 2025</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Improvement</h3>
+                        <div class="summary-value">+12.4%</div>
+                        <div class="summary-desc">Since program start</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Best Performer</h3>
+                        <div class="summary-value">OQ SAOC</div>
+                        <div class="summary-desc">78.5% optimization rate</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Time to Target</h3>
+                        <div class="summary-value">8 Months</div>
+                        <div class="summary-desc">Estimated timeline</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="breakdown-charts">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Optimization Rate by Asset</h2>
+                    </div>
+                    <canvas id="assetOptimizationChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Monthly Optimization Trend</h2>
+                    </div>
+                    <canvas id="monthlyOptimizationChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Performance Tables -->
+            <section class="breakdown-tables">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Asset Performance Ranking</h2>
+                    </div>
+                    <table class="breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Asset</th>
+                                <th>Optimization Rate</th>
+                                <th>Contracts Optimized</th>
+                                <th>Potential Remaining</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1</strong></td>
+                                <td><strong>OQ SAOC</strong></td>
+                                <td class="excellent">78.5%</td>
+                                <td>42/48</td>
+                                <td>$0.8M</td>
+                                <td class="excellent">A+</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2</strong></td>
+                                <td><strong>OQ RPI</strong></td>
+                                <td class="excellent">74.2%</td>
+                                <td>35/42</td>
+                                <td>$1.2M</td>
+                                <td class="excellent">A</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3</strong></td>
+                                <td><strong>OQEP</strong></td>
+                                <td class="good">68.9%</td>
+                                <td>28/38</td>
+                                <td>$1.5M</td>
+                                <td class="good">B+</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4</strong></td>
+                                <td><strong>OQGN</strong></td>
+                                <td class="good">65.3%</td>
+                                <td>22/32</td>
+                                <td>$1.8M</td>
+                                <td class="good">B</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5</strong></td>
+                                <td><strong>OQBI</strong></td>
+                                <td class="average">58.7%</td>
+                                <td>18/28</td>
+                                <td>$2.1M</td>
+                                <td class="average">C+</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6</strong></td>
+                                <td><strong>OTTCO</strong></td>
+                                <td class="average">54.2%</td>
+                                <td>15/25</td>
+                                <td>$1.9M</td>
+                                <td class="average">C</td>
+                            </tr>
+                            <tr>
+                                <td><strong>7</strong></td>
+                                <td><strong>Marafiq</strong></td>
+                                <td class="low">48.6%</td>
+                                <td>12/22</td>
+                                <td>$1.7M</td>
+                                <td class="low">D+</td>
+                            </tr>
+                            <tr>
+                                <td><strong>8</strong></td>
+                                <td><strong>OQAE</strong></td>
+                                <td class="low">42.1%</td>
+                                <td>8/18</td>
+                                <td>$1.4M</td>
+                                <td class="low">D</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Optimization Factors Analysis</h2>
+                    </div>
+                    <table class="breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>Factor</th>
+                                <th>Impact Weight</th>
+                                <th>Current Score</th>
+                                <th>Target Score</th>
+                                <th>Gap</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Contract Standardization</strong></td>
+                                <td>25%</td>
+                                <td class="good">72%</td>
+                                <td>85%</td>
+                                <td class="average">-13%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Vendor Consolidation</strong></td>
+                                <td>20%</td>
+                                <td class="average">68%</td>
+                                <td>80%</td>
+                                <td class="average">-12%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Price Benchmarking</strong></td>
+                                <td>20%</td>
+                                <td class="excellent">78%</td>
+                                <td>85%</td>
+                                <td class="good">-7%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Process Automation</strong></td>
+                                <td>15%</td>
+                                <td class="average">58%</td>
+                                <td>75%</td>
+                                <td class="low">-17%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Risk Management</strong></td>
+                                <td>10%</td>
+                                <td class="excellent">82%</td>
+                                <td>90%</td>
+                                <td class="good">-8%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Performance Monitoring</strong></td>
+                                <td>10%</td>
+                                <td class="good">74%</td>
+                                <td>85%</td>
+                                <td class="average">-11%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Improvement Roadmap -->
+            <section class="roadmap-section">
+                <div class="roadmap-container">
+                    <div class="roadmap-header">
+                        <h2>Optimization Improvement Roadmap</h2>
+                    </div>
+                    <div class="roadmap-timeline">
+                        <div class="timeline-item completed">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h3>Phase 1: Foundation (Completed)</h3>
+                                <p>Baseline assessment, team setup, initial quick wins</p>
+                                <div class="timeline-result">Result: 53.4% → 58.2% (+4.8%)</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item current">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h3>Phase 2: Acceleration (Current)</h3>
+                                <p>Contract standardization, vendor consolidation, automation</p>
+                                <div class="timeline-target">Target: 58.2% → 68.0% (+9.8%)</div>
+                            </div>
+                        </div>
+                        <div class="timeline-item future">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h3>Phase 3: Excellence (Q3-Q4 2025)</h3>
+                                <p>Advanced analytics, AI integration, continuous improvement</p>
+                                <div class="timeline-target">Target: 68.0% → 75.0% (+7.0%)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setupOptimizationCharts();
+        });
+
+        function setupOptimizationCharts() {
+            // Asset Optimization Chart
+            const assetCtx = document.getElementById('assetOptimizationChart').getContext('2d');
+            new Chart(assetCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['OQ SAOC', 'OQ RPI', 'OQEP', 'OQGN', 'OQBI', 'OTTCO', 'Marafiq', 'OQAE'],
+                    datasets: [{
+                        label: 'Current Rate',
+                        data: [78.5, 74.2, 68.9, 65.3, 58.7, 54.2, 48.6, 42.1],
+                        backgroundColor: '#1e3a5f',
+                        borderColor: '#1e3a5f',
+                        borderWidth: 1
+                    }, {
+                        label: 'Target Rate',
+                        data: [85, 80, 78, 75, 72, 70, 68, 65],
+                        backgroundColor: '#718096',
+                        borderColor: '#718096',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Monthly Optimization Trend
+            const monthlyCtx = document.getElementById('monthlyOptimizationChart').getContext('2d');
+            new Chart(monthlyCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Optimization Rate',
+                        data: [58.2, 59.1, 60.3, 61.8, 62.5, 63.7, 64.2, 65.1, 65.8, 66.4, 67.2, 68.0],
+                        borderColor: '#2c5282',
+                        backgroundColor: 'rgba(44, 82, 130, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }, {
+                        label: 'Target Trajectory',
+                        data: [58.2, 59.5, 61.0, 62.5, 64.0, 65.5, 67.0, 68.5, 70.0, 71.5, 73.0, 75.0],
+                        borderColor: '#718096',
+                        backgroundColor: 'transparent',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        fill: false,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 50,
+                            max: 80,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

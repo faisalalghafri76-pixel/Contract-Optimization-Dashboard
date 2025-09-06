@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Realized Savings Breakdown - Contract Optimization Dashboard</title>
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/png" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="shortcut icon" type="image/png" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="apple-touch-icon" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    <link rel="apple-touch-icon-precomposed" href="imege/لقطة شاشة 2025-09-06 135139.png">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="imege/OQ_Eng_Logo_Orange_Coated_CMYK18.png" alt="OQ Logo" class="oq-logo">
+                    <div class="logo-text">
+                        <h1>Realized Savings Breakdown</h1>
+                        <div class="company-subtitle">Actual Benefits & Cash Flow Impact</div>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="header-metrics">
+                        <div class="metric-item">
+                            <span class="metric-label">Total Realized Savings</span>
+                            <span class="metric-value">$9.20M</span>
+                        </div>
+                        <div class="metric-item">
+                            <button class="back-btn" onclick="window.location.href='index.html'">
+                                <i class="fas fa-arrow-left"></i>
+                                Back to Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Summary Cards -->
+            <section class="breakdown-summary">
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Cash Flow Impact</h3>
+                        <div class="summary-value">$9.2M</div>
+                        <div class="summary-desc">Direct bottom-line benefit</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Realization Rate</h3>
+                        <div class="summary-value">77.4%</div>
+                        <div class="summary-desc">Of total identified savings</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Implementation Time</h3>
+                        <div class="summary-value">4.2</div>
+                        <div class="summary-desc">Months average</div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="summary-content">
+                        <h3>Success Rate</h3>
+                        <div class="summary-value">89.3%</div>
+                        <div class="summary-desc">Projects delivered</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="breakdown-charts">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Quarterly Realization Progress</h2>
+                    </div>
+                    <canvas id="quarterlyRealizationChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Realization by Implementation Phase</h2>
+                    </div>
+                    <canvas id="implementationPhaseChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Implementation Tables -->
+            <section class="breakdown-tables">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Implementation Status by Asset</h2>
+                    </div>
+                    <table class="breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>Asset</th>
+                                <th>Target Savings</th>
+                                <th>Realized Savings</th>
+                                <th>Realization %</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>OQ SAOC</strong></td>
+                                <td>$3.30M</td>
+                                <td>$2.85M</td>
+                                <td class="excellent">86.4%</td>
+                                <td class="excellent">On Track</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OQ RPI</strong></td>
+                                <td>$2.86M</td>
+                                <td>$2.35M</td>
+                                <td class="good">82.2%</td>
+                                <td class="good">Good Progress</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OQEP</strong></td>
+                                <td>$2.58M</td>
+                                <td>$1.95M</td>
+                                <td class="good">75.6%</td>
+                                <td class="good">Good Progress</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OQGN</strong></td>
+                                <td>$2.20M</td>
+                                <td>$1.65M</td>
+                                <td class="average">75.0%</td>
+                                <td class="average">Needs Attention</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OQBI</strong></td>
+                                <td>$1.88M</td>
+                                <td>$1.35M</td>
+                                <td class="average">71.8%</td>
+                                <td class="average">Needs Attention</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Implementation Timeline</h2>
+                    </div>
+                    <table class="breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>Phase</th>
+                                <th>Duration</th>
+                                <th>Completed Projects</th>
+                                <th>In Progress</th>
+                                <th>Realized Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Phase 1 - Quick Wins</strong></td>
+                                <td>0-3 months</td>
+                                <td class="excellent">45</td>
+                                <td>3</td>
+                                <td>$3.2M</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Phase 2 - Medium Term</strong></td>
+                                <td>3-12 months</td>
+                                <td class="good">28</td>
+                                <td>8</td>
+                                <td>$4.1M</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Phase 3 - Strategic</strong></td>
+                                <td>12+ months</td>
+                                <td class="average">12</td>
+                                <td>15</td>
+                                <td>$1.9M</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Action Items -->
+            <section class="action-items">
+                <div class="action-container">
+                    <div class="action-header">
+                        <h2>Key Action Items</h2>
+                    </div>
+                    <div class="action-grid">
+                        <div class="action-card priority-high">
+                            <div class="action-priority">High Priority</div>
+                            <h3>OQGN Implementation Acceleration</h3>
+                            <p>Focus on completing delayed projects to improve realization rate from 75% to target 85%</p>
+                            <div class="action-deadline">Deadline: End of Q2</div>
+                        </div>
+                        <div class="action-card priority-medium">
+                            <div class="action-priority">Medium Priority</div>
+                            <h3>Phase 3 Project Review</h3>
+                            <p>Reassess strategic projects timeline and resource allocation for better outcomes</p>
+                            <div class="action-deadline">Deadline: Mid Q3</div>
+                        </div>
+                        <div class="action-card priority-low">
+                            <div class="action-priority">Low Priority</div>
+                            <h3>Best Practices Documentation</h3>
+                            <p>Document successful implementation strategies from top-performing assets</p>
+                            <div class="action-deadline">Deadline: End of Q3</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setupRealizedCharts();
+        });
+
+        function setupRealizedCharts() {
+            // Quarterly Realization Chart
+            const quarterlyCtx = document.getElementById('quarterlyRealizationChart').getContext('2d');
+            new Chart(quarterlyCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026'],
+                    datasets: [{
+                        label: 'Realized Savings',
+                        data: [1200000, 1450000, 1680000, 1920000, 2100000, 2350000],
+                        backgroundColor: '#1e3a5f',
+                        borderColor: '#1e3a5f',
+                        borderWidth: 1
+                    }, {
+                        label: 'Target Savings',
+                        data: [1400000, 1650000, 1900000, 2150000, 2400000, 2650000],
+                        backgroundColor: '#718096',
+                        borderColor: '#718096',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + (value / 1000000).toFixed(1) + 'M';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Implementation Phase Chart
+            const phaseCtx = document.getElementById('implementationPhaseChart').getContext('2d');
+            new Chart(phaseCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Phase 1 - Quick Wins', 'Phase 2 - Medium Term', 'Phase 3 - Strategic'],
+                    datasets: [{
+                        data: [3200000, 4100000, 1900000],
+                        backgroundColor: ['#1e3a5f', '#2c5282', '#4a5568'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = context.parsed;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(1);
+                                    return context.label + ': $' + (value / 1000000).toFixed(1) + 'M (' + percentage + '%)';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
